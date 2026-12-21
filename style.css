@@ -198,6 +198,7 @@ nav h4 hr {
   grid-template-columns: 2fr 1.3fr;
   gap: clamp(16px, 3vw, 32px);
   height: 100%;
+  min-height: 0;
 }
 
 .resume-detail {
@@ -221,9 +222,20 @@ nav h4 hr {
   position: relative;
   padding-left: 100px;
   height: 100%;
+  min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
 }
+
+
+.timeline::after {
+  content: "";
+  display: block;
+  height: 900px;
+  width: 1px;
+  visibility: hidden;
+}
+
 
 .timeline-block {
   position: absolute;
@@ -264,6 +276,26 @@ nav h4 hr {
 .timeline-block:hover {
   outline: 2px solid rgba(255, 255, 255, 0.3);
   cursor: pointer;
+}
+
+.timeline-block.future {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border-left: 4px dashed rgba(255, 255, 255, 0.5);
+
+  opacity: 0.75;
+  justify-content: center;
+}
+
+.future-tag {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #a9c8df;
+  margin-bottom: 8px;
+}
+
+.timeline-block.future:hover {
+  opacity: 1;
 }
 
 .year-label {
