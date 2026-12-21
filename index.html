@@ -160,7 +160,7 @@
     });
 
     document.addEventListener("DOMContentLoaded", () => {
-        const blocks = document.querySelectorAll(".timeline-block");
+        const blocks = document.querySelectorAll(".timeline-block:not(.future)");
         const detail = document.getElementById("resumeDetail");
 
         blocks.forEach(block => {
